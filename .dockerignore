@@ -1,0 +1,12 @@
+.git
+.agents
+specs
+test
+node_modules
+*.log
+.DS_Store
+Thumbs.db
+.env
+ENUNCIADO.md
+README.md
+NOTAS.md
