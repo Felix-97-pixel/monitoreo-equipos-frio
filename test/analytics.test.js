@@ -87,8 +87,8 @@ describe('Lógica de negocio (public/analytics.js)', () => {
 
   it('buildDashboardData calcula métricas y eventos exactos sobre los CSV reales', async () => {
     const [equiposCsv, lecturasCsv] = await Promise.all([
-      fs.readFile(path.join(ROOT_DIR, 'equipos.csv'), 'utf8'),
-      fs.readFile(path.join(ROOT_DIR, 'lecturas.csv'), 'utf8'),
+      fs.readFile(path.join(ROOT_DIR, 'problema', 'equipos.csv'), 'utf8'),
+      fs.readFile(path.join(ROOT_DIR, 'problema', 'lecturas.csv'), 'utf8'),
     ]);
 
     const data = buildDashboardData(parseEquipos(equiposCsv), parseLecturas(lecturasCsv));

@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package.json ./
 COPY src ./src
 COPY public ./public
-COPY equipos.csv lecturas.csv ./
+COPY problema/equipos.csv problema/lecturas.csv ./problema/
 
 ENV PORT=3000
 ENV HOST=0.0.0.0

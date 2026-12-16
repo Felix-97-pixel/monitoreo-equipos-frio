@@ -12,6 +12,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
+const DEFAULT_DATA_DIR = path.resolve(ROOT_DIR, 'problema');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -71,17 +72,32 @@ async function serveStatic(res, rawPathname) {
   }
 }
 
-async function loadDashboardData(dataDir = ROOT_DIR) {
+async function resolveDataDir(preferredDir) {
+  const candidates = [preferredDir, DEFAULT_DATA_DIR, ROOT_DIR].filter(Boolean);
+  for (const dir of candidates) {
+    try {
+      await fs.access(path.join(dir, 'equipos.csv'));
+      await fs.access(path.join(dir, 'lecturas.csv'));
+      return dir;
+    } catch {
+      // probar siguiente directorio candidato
+    }
+  }
+  return preferredDir ?? DEFAULT_DATA_DIR;
+}
+
+async function loadDashboardData(dataDir) {
+  const resolvedDir = await resolveDataDir(dataDir);
   const [equiposCsv, lecturasCsv] = await Promise.all([
-    fs.readFile(path.join(dataDir, 'equipos.csv'), 'utf8'),
-    fs.readFile(path.join(dataDir, 'lecturas.csv'), 'utf8'),
+    fs.readFile(path.join(resolvedDir, 'equipos.csv'), 'utf8'),
+    fs.readFile(path.join(resolvedDir, 'lecturas.csv'), 'utf8'),
   ]);
   const equipos = parseEquipos(equiposCsv);
   const lecturas = parseLecturas(lecturasCsv);
   return buildDashboardData(equipos, lecturas);
 }
 
-export function createAppServer({ dataDir = ROOT_DIR } = {}) {
+export function createAppServer({ dataDir = process.env.DATA_DIR || DEFAULT_DATA_DIR } = {}) {
   return http.createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://localhost');
     const { pathname } = url;
