@@ -2,10 +2,16 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  parseEquipos,
+  parseLecturas,
+  buildDashboardData,
+} from '../public/analytics.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const PUBLIC_DIR = path.resolve(__dirname, '..', 'public');
+const ROOT_DIR = path.resolve(__dirname, '..');
+const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -65,7 +71,17 @@ async function serveStatic(res, rawPathname) {
   }
 }
 
-export function createAppServer() {
+async function loadDashboardData(dataDir = ROOT_DIR) {
+  const [equiposCsv, lecturasCsv] = await Promise.all([
+    fs.readFile(path.join(dataDir, 'equipos.csv'), 'utf8'),
+    fs.readFile(path.join(dataDir, 'lecturas.csv'), 'utf8'),
+  ]);
+  const equipos = parseEquipos(equiposCsv);
+  const lecturas = parseLecturas(lecturasCsv);
+  return buildDashboardData(equipos, lecturas);
+}
+
+export function createAppServer({ dataDir = ROOT_DIR } = {}) {
   return http.createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://localhost');
     const { pathname } = url;
@@ -81,6 +97,16 @@ export function createAppServer() {
 
     if (pathname === '/api/health') {
       sendJson(res, 200, { status: 'ok' });
+      return;
+    }
+
+    if (pathname === '/api/dashboard') {
+      try {
+        const data = await loadDashboardData(dataDir);
+        sendJson(res, 200, data);
+      } catch (err) {
+        sendJson(res, 500, { error: 'Error al cargar los datos', detail: err.message });
+      }
       return;
     }
 

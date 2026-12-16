@@ -4,13 +4,79 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Monitoreo de Equipos de Frío</title>
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   </head>
   <body>
     <main class="container">
-      <h1>Monitoreo de Equipos de Frío</h1>
-      <p id="health-status" class="status">Verificando conexión con el servidor...</p>
+      <header class="page-header">
+        <div>
+          <h1>Monitoreo de Equipos de Frío</h1>
+          <p id="subtitle" class="subtitle">Cargando lecturas...</p>
+        </div>
+        <div id="summary-badges" class="badges"></div>
+      </header>
+
+      <div id="error-banner" class="error-banner" hidden></div>
+
+      <section class="card" aria-labelledby="sec-equipos">
+        <div class="section-header">
+          <h2 id="sec-equipos">1. Resumen de equipos</h2>
+          <span class="hint">En rojo: equipos con al menos un evento sobre el límite. Haz clic en una fila para ver su gráfico.</span>
+        </div>
+        <div class="table-wrapper">
+          <table id="equipos-table">
+            <thead>
+              <tr>
+                <th>Local</th>
+                <th>Nombre</th>
+                <th>Tipo</th>
+                <th class="num">Límite (°C)</th>
+                <th class="num">Última (°C)</th>
+                <th class="num">Mínima (°C)</th>
+                <th class="num">Máxima (°C)</th>
+                <th class="num">Promedio (°C)</th>
+              </tr>
+            </thead>
+            <tbody id="equipos-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="sec-grafico">
+        <div class="section-header chart-header">
+          <h2 id="sec-grafico">2. Gráfico del día completo (00:00 – 23:55)</h2>
+          <label class="selector-label" for="equipment-select">
+            Equipo:
+            <select id="equipment-select"></select>
+          </label>
+        </div>
+        <div class="chart-container">
+          <canvas id="temperature-chart"></canvas>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="sec-eventos">
+        <div class="section-header">
+          <h2 id="sec-eventos">3. Eventos fuera de límite</h2>
+          <span class="hint">Inicio: primera lectura &gt; límite · Fin: primera lectura &le; límite</span>
+        </div>
+        <div class="table-wrapper">
+          <table id="eventos-table">
+            <thead>
+              <tr>
+                <th>Equipo</th>
+                <th>Hora de inicio</th>
+                <th>Hora de fin</th>
+                <th class="num">Duración (min)</th>
+              </tr>
+            </thead>
+            <tbody id="eventos-tbody"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
-    <script type="module" src="/app.js"></script>
+
+    <script type="module" src="./app.js"></script>
   </body>
 </html>

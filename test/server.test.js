@@ -57,4 +57,17 @@ describe('Servidor base (Spec 01)', () => {
     });
     assert.equal(rawStatus, 403);
   });
+
+  it('GET /api/dashboard responde 200 con 6 equipos, 3 eventos y 288 lecturas por equipo', async () => {
+    const res = await fetch(`${baseUrl}/api/dashboard`);
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type') ?? '', /application\/json/);
+
+    const data = await res.json();
+    assert.equal(data.fecha, '2026-12-15');
+    assert.equal(data.equipos.length, 6);
+    assert.equal(data.equipos.filter((eq) => eq.tiene_evento).length, 3);
+    assert.equal(data.eventos.length, 3);
+    assert.equal(data.seriesPorEquipo.EQ_01.length, 288);
+  });
 });
