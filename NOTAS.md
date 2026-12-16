@@ -17,6 +17,6 @@
 
 ## 3. Si tuvieras una hora más, ¿qué harías?
 
-- **Validar y endurecer Docker:** Correr el build y el contenedor con Docker Desktop encendido para verificar el arranque end-to-end y agregar un `HEALTHCHECK` sobre `/api/health` en el `Dockerfile`.
-- **Mejorar análisis visual:** Sombrear directamente en el gráfico las franjas horarias de cada evento fuera de límite, agregar filtros por local/tipo y permitir exportar la tabla de eventos a CSV.
-- **Robustez ante datos reales:** Soportar carga de nuevos CSV desde la interfaz, múltiples días de histórico y manejo explícito de datos imperfectos (huecos entre lecturas, filas duplicadas o desordenadas).
+- **Persistencia en base de datos:** Migrar los datos desde archivos CSV a una base de datos real (por ejemplo PostgreSQL / series de tiempo) para soportar múltiples días, consultas históricas y escalabilidad.
+- **Stack más robusto:** Adoptar un stack con mayores prestaciones como **Next.js** (frontend) y **NestJS** (backend) con tipado fuerte y arquitectura modular; para cumplir el objetivo dentro de la hora disponible se priorizó intencionalmente una solución liviana cercana a tecnologías vanilla.
+- **Validar Docker y mejorar análisis visual:** Probar el contenedor con Docker Desktop activo (agregando `HEALTHCHECK` en el `Dockerfile`), sombrear en el gráfico las franjas de eventos fuera de límite, agregar filtros por local/tipo y manejo defensivo de datos imperfectos (lecturas faltantes, duplicadas o desordenadas).
