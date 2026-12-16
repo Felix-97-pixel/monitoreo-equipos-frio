@@ -17,6 +17,7 @@
 
 ## 3. Si tuvieras una hora más, ¿qué harías?
 
+- **Más skills y reglas de control para la IA:** Definir reglas estrictas (por ejemplo, prohibir `git commit` o `git push` sin consentimiento explícito del usuario, ya que el asistente subió `CONVERSACION.md` automáticamente) y skills adicionales para mantener control total sobre acciones sensibles.
 - **Persistencia en base de datos:** Migrar los datos desde archivos CSV a una base de datos real (por ejemplo PostgreSQL / series de tiempo) para soportar múltiples días, consultas históricas y escalabilidad.
 - **Stack más robusto:** Adoptar un stack con mayores prestaciones como **Next.js** (frontend) y **NestJS** (backend) con tipado fuerte y arquitectura modular; para cumplir el objetivo dentro de la hora disponible se priorizó intencionalmente una solución liviana cercana a tecnologías vanilla.
 - **Validar Docker y mejorar análisis visual:** Probar el contenedor con Docker Desktop activo (agregando `HEALTHCHECK` en el `Dockerfile`), sombrear en el gráfico las franjas de eventos fuera de límite, agregar filtros por local/tipo y manejo defensivo de datos imperfectos (lecturas faltantes, duplicadas o desordenadas).
